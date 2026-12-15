@@ -1,4 +1,5 @@
 create database iranKhodro;
+\connect irankhodro
 
 
 create table addresses
@@ -99,4 +100,4 @@ create table piece_orders
     check ( registration_date <= piece_orders.delivery_date ),
     foreign key (id_piece) references pieces (id_piece),
     foreign key (id_customer) references customers (id_customer)
-)
+);
