@@ -34,13 +34,43 @@ psql -U postgres -d irankhodro -v ON_ERROR_STOP=1 -f sql/phase-3.sql
 psql -U postgres -d irankhodro -v ON_ERROR_STOP=1 -f sql/phase-5.sql
 ```
 
-Phase 3 loads the coursework data. Phase 5 creates views for supplier inventory, customer orders and car models and then runs example queries. To inspect the order view afterward:
+Phase 3 loads the coursework data. Phase 5 creates views for supplier inventory, customer orders and car models and then runs example queries.
+
+## Sample results from the seed data
+
+The car-order view joins each car order to its vehicle and model. Group by brand and model to inspect the order mix without projecting customer columns.
 
 ```sql
-SELECT *
-FROM customer_orders
-LIMIT 10;
+SELECT brand, name_model, COUNT(*) AS car_orders
+FROM customer_orders_cars
+GROUP BY brand, name_model
+ORDER BY brand, name_model;
 ```
+
+| Brand | Model | Car orders |
+| --- | --- | ---: |
+| pejo | tip5 | 2 |
+| pejo | tip6 | 2 |
+| pride | sx | 2 |
+
+A part order has a quantity. Summing `number` gives ordered units, while counting rows gives the number of order records.
+
+```sql
+SELECT id_piece, name_piece, SUM(number) AS units_ordered
+FROM customer_orders_pieces
+GROUP BY id_piece, name_piece
+ORDER BY id_piece;
+```
+
+| Part ID | Part | Units ordered |
+| ---: | --- | ---: |
+| 1 | cheragh tormoz | 3 |
+| 2 | lent tormoz | 8 |
+| 4 | lastic | 4 |
+| 7 | safhe klaj | 2 |
+| 8 | disc | 1 |
+
+Both tables were reproduced by running phases 2, 3 and 5 in an isolated PostgreSQL-compatible PGlite instance using the bundled rows.
 
 | Phases | What to inspect |
 | --- | --- |
