@@ -8,6 +8,22 @@ PostgreSQL coursework for a car and spare-parts sales network. A car belongs to 
 
 The diagram follows the foreign keys in [the schema script](sql/phase-2.sql). An arrow points from the table that holds a foreign key to the table it references. In this design each car has at most one car order because `car_orders.id_car` is also the primary key, while part orders have their own order IDs and quantities.
 
+## Problem and solution by phase
+
+Design a relational database that can sell individual cars and parts while tracking their producers, model compatibility and stock. Use foreign keys to preserve those relationships, and use views, transactions, indexes and triggers for the later exercises.
+
+| Phase | Problem | How the script addresses it |
+| --- | --- | --- |
+| [2](sql/phase-2.sql) | Define the domain and relationships | Creates the address, customer, producer, model, car, part, supply and order tables, with keys for the relationships. |
+| [3](sql/phase-3.sql) | Populate linked examples | Inserts parent records before rows that reference them. |
+| [4](sql/phase-4.sql) | Clean up an address on customer deletion | Shows an example deletion and creates a customer-delete trigger that uses the old row's address ID. |
+| [5](sql/phase-5.sql) | Read combined business records | Defines views for supplier inventories, car and part orders, and car model and brand lookups. |
+| [6](sql/phase-6.sql) | Keep the order and inventory changes together | Uses transaction examples that add an order and update car availability or part stock. |
+| [7](sql/phase-7.sql) | Check sales constraints | Uses counts and grouped order rows to inspect how the sample orders meet the checks in the exercise. |
+| [8](sql/phase-8.sql) | Support common lookups | Adds indexes on supply dates, inventory quantity, phone number and brand. |
+| [9](sql/phase-9.sql) | Give a reporting role read access | Creates a demonstration role and grants table selection. |
+| [10](sql/phase-10.sql) | Track model brands as rows change | Uses insert and update triggers to maintain a brand log. |
+
 ## Set up a local example
 
 Run the first command from a role allowed to create databases. Phase 2 creates `irankhodro` and switches the current psql session to that database before creating the tables.
